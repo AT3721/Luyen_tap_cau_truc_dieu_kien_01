@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra tuổi vào lớp 10</title>
+</head>
+
+<body>
+    <script>
+        let tuoi = prompt("Input student's age: ");
+
+        while (isNaN(tuoi) || tuoi === "" || tuoi <= 0) {
+            alert("Please input a valid number");
+            tuoi = prompt("Please input again: ");
+        }
+
+        tuoi = Number(tuoi);
+
+        if (tuoi < 15) {
+            document.write("The student is not old enough for Highschool");
+        }
+        else {
+            document.write("The student is old enough for Highschool")
+        }
+    </script>
+</body>
+
+</html>

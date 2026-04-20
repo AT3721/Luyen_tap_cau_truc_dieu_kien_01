@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính cước điện thoại</title>
+</head>
+
+<body>
+    <h2>Tính cước điện thoại theo hộ gia đình</h2>
+    <hr>
+    <p>Nhập số phút đã gọi trong tháng: </p>
+    <input type="number" name="minutes" id="minutes">
+    <p>Loại băng thông: </p>
+    <select name="bangThong" id="bangThong">
+        <option value="nhanh">Nhanh</option>
+        <option value="binhThuong">Bình thường</option>
+    </select>
+    <p><i>(Thời gian gọi <u>dưới</u> 10 tiếng sẽ áp dụng phí: 500VNĐ/1 phút)</i></p>
+    <p><i>(Thời gian gọi <u>trên</u> 10 tiếng sẽ áp dụng phí: 800VNĐ/1 phút )</i></p>
+    <p><i>(Băng thông loại <u>nhanh</u> sẽ tính thêm 2% phí cước)</i></p>
+    <button id="calBtn">Tính tiền cước</button>
+    <p><strong>Số tiền cước tháng này: <span id="result"></span>.</strong></p>
+    <script>
+        let btn = document.getElementById("calBtn");
+        btn.addEventListener("click", function () {
+
+            let soPhut = document.getElementById("minutes").value;
+            let bangThong = document.getElementById("bangThong").value;
+            let giaCuoc = 0;
+            if (soPhut < 600) {
+                giaCuoc = soPhut * 500;
+            }
+            else {
+                giaCuoc = ((600 * 500) + (soPhut - 600) * 800);
+            }
+            if (bangThong === "nhanh"){
+                giaCuoc = giaCuoc *1.02;
+            }
+            let formattedResult = giaCuoc.toLocaleString("de-DE");
+            document.getElementById("result").innerHTML = formattedResult + "VNĐ";
+        })
+    </script>
+</body>
+
+</html>

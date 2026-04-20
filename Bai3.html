@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Số nguyên nhỏ/lớn hơn 0</title>
+</head>
+
+<body>
+    <script>
+        function nhapSo(tenBien) {
+            let x = prompt("Input " + tenBien + ":");
+            while (isNaN(x) || x === "" || x === null || !Number.isInteger(Number(x))) {
+                alert("Please input a valid number");
+                x = prompt("Input " + tenBien + " again");
+            }
+            return Number(x);
+        }
+        let so = nhapSo("number");
+        if (so == 0) {
+            document.write("The number is 0")
+        }
+        else if (so < 0) {
+            document.write(so + " is less than 0");
+        }
+        else {
+            document.write(so + " is greater than 0");
+        }
+    </script>
+</body>
+
+</html>

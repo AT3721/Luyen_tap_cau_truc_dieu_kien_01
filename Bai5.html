@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xếp loại học lực của học sinh</title>
+</head>
+
+<body>
+    <script>
+        function nhapSo(tenBien) {
+            let x = prompt("Nhập " + tenBien + " :");
+            while (x === null || isNaN(x) || x < 0 || x > 10) {
+                alert("Vui lòng nhập điểm hợp lệ");
+                x = prompt("Nhập lại " + tenBien + " :")
+            }
+            return Number(x);
+        }
+
+        let kiemTra = nhapSo("điểm bài kiểm tra");
+        let giuaKy = nhapSo("điểm thi giữa kỳ");
+        let cuoiKy = nhapSo("điểm thi cuối kỳ");
+
+        let phanLoai = kiemTra * 0.2 + giuaKy * 0.3 + cuoiKy * 0.5;
+        let tongKet = phanLoai.toFixed(2);
+        document.write(`<h2>Kết quả học tập: </h2>`);
+        document.write(`Điểm tổng kết của bạn là: <strong>${tongKet}</strong>. <br>`);
+
+        if (phanLoai < 5) {
+            document.write("Học lực: Kém.");
+        }
+        else if (phanLoai < 6.5) {
+            document.write("Học lực: Trung Bình.");
+        }
+        else if (phanLoai < 8) {
+            document.write("Học lực: Khá.");
+        }
+        else if (phanLoai < 9) {
+            document.write("Học lực: Giỏi.");
+        }
+        else {
+            document.write("Học lực: Xuất sắc.");
+        }
+    </script>
+</body>
+
+</html>

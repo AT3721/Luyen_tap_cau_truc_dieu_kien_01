@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Số nguyên lớn nhất trong 3 số</title>
+</head>
+
+<body>
+    <script>
+        function nhapSo(tenBien) {
+            let x = prompt("Input " + tenBien + ": ");
+            while (x === null || isNaN(x) || x === "" || !Number.isInteger(Number(x))) {
+                alert("Please input a valid number");
+                x = prompt("Please input " + tenBien + " again: ");
+            }
+            return Number(x);
+        }
+        let a = nhapSo("a");
+        let b = nhapSo("b");
+        let c = nhapSo("c");
+        let max = Math.max(a, b, c);
+        document.write("The largest of these numbers is: " + max + ".");
+    </script>
+</body>
+
+</html>

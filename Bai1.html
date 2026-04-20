@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a chia hết cho b</title>
+</head>
+
+<body>
+    <script>
+        function nhapSo(tenBien) {
+            let x = prompt("Input " + tenBien + ":");
+            while (isNaN(x) || x === "" || x === null){
+                alert("Please input a number");
+                x = prompt("Input " + tenBien + "agian:");
+            }
+            return Number(x);
+        }
+        let a = nhapSo("a");
+        let b = nhapSo("b");
+
+
+        if (b === 0) {
+            document.write("Cannot divide by zero");
+        }
+        else if (a % b == 0) {
+            document.write("a is divisibe by b");
+        }
+        else {
+            document.write("a is not divisible by b");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoa hồng dựa theo doanh số</title>
+</head>
+
+<body>
+    <script>
+        let doanhSo = prompt("Nhập doanh số bán hàng của tháng(VNĐ): ");
+        while (doanhSo === null || isNaN(doanhSo)) {
+            alert("Vui lòng nhập đúng doanh số");
+            doanhSo = prompt("Vui lòng nhập lại doanh số: ");
+        }
+        let hoaHong = 0;
+        doanhSo = Number(doanhSo);
+        if (doanhSo < 10000000) {
+            hoaHong = doanhSo * 0.05;
+        }
+        else if (doanhSo < 20000000) {
+            hoaHong = doanhSo * 0.1;
+        }
+        else {
+            hoaHong = doanhSo * 0.2;
+        }
+        let hoaHongFormatted = hoaHong.toLocaleString('de-DE');
+        document.write("Hoa hồng tháng này của bạn là: " + hoaHongFormatted + " VNĐ.");
+    </script>
+</body>
+
+</html>
